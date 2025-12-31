@@ -8,7 +8,7 @@ fn main() {
     let args: Vec<String> = env::args().collect();
 
     let config = Config::build(&args).unwrap_or_else(|err| {
-        println!("Problem parsing arguments: {:?}",err);
+        eprintln!("Problem parsing arguments: {:?}",err); //e to print errors on the terminal, not the output
         exit(1);
     });
 
@@ -17,7 +17,7 @@ fn main() {
 
     // run(config);
     if let Err(e) = run(config){
-        println!("Application error: {e}");  //e we don't need unwrap or else here, we only need to check the error
+        eprintln!("Application error: {e}");  //e we don't need unwrap or else here, we only need to check the error
         exit(1);
     }
 }
